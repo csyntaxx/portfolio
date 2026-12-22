@@ -43,13 +43,14 @@ h1{font-size:var(--fs-display);font-weight:300;line-height:1.2}
 @media(max-width:640px){nav{height:76px}.logo,.menu{font-size:16px}.menu{gap:20px}.hero{aspect-ratio:auto;height:600px;background-color:var(--dark);background-image:linear-gradient(transparent 42%,#140a3de6),url(assets/hero.jpg);background-size:cover;background-position:center,78% center;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 36px}.hero .cta{align-self:flex-start;margin-top:24px}}
 .hint{display:none;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:14px;letter-spacing:.08em}
 .js .intro{height:calc(200vh - 100px);margin-bottom:var(--tail,0px)}
-.js .stage{position:sticky;top:0;height:100vh;margin-top:-100px;overflow:hidden}
+.js .stage{position:sticky;top:0;height:100vh;margin-top:-100px;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw)}
 .js .hero{position:absolute;margin:0;aspect-ratio:auto;min-height:0;left:var(--x,0px);right:var(--x,0px);top:var(--y,0px);height:var(--h,100vh);border-radius:var(--br,0px)}
 .js .hero .copy{opacity:var(--c,0);transform:translateY(calc((1 - var(--c,0))*24px))}
 .js .hint{display:block;opacity:var(--s,1)}
 .page{padding-top:100px}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;background:#fff;transition:background-color .25s,color .25s}
-nav.over{background:linear-gradient(rgba(20,10,61,.6),transparent);color:#fff}nav.over .logo,nav.over .menu a:hover{color:#fff}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;background:#fff;transition:opacity .3s ease,background-color .25s,color .25s}
+.js nav{opacity:0;pointer-events:none}
+.js nav.ready{opacity:1;pointer-events:auto}
 @media(max-width:640px){.page{padding-top:76px}.js .stage{margin-top:-76px}.js .intro{height:calc(200vh - 76px)}}
 </style>
 <nav aria-label="Main">
@@ -205,7 +206,7 @@ function drawHero(){
   const set=(k,v)=>hero.style.setProperty(k,v);
   set('--x',mix(0,x,p)+'px');set('--y',mix(0,top,p)+'px');set('--h',mix(vh,h,p)+'px');
   set('--br',mix(0,Math.min(77,Math.max(32,vw*.0535)),p)+'px');
-  document.querySelector('nav').classList.toggle('over',p<.3);
+  document.querySelector('nav').classList.toggle('ready',p>.95);
   set('--c',clamp((p-.45)/.45));set('--s',1-clamp(p*4));
   intro.style.setProperty('--tail',-Math.max(0,vh-top-h-29)+'px');
 }
